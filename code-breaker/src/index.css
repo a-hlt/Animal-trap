@@ -1,0 +1,78 @@
+@import url('https://fonts.googleapis.com/css2?family=VT323&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Default Dark Theme (Neon/Cyber) */
+    --bg-primary: #050510;
+    --text-primary: #33ff00;
+    --border-color: #33ff00;
+    --egg-bg: #1a1a2e;
+    --arrow-color: #ffffff;
+    --overlay-color: rgba(0, 0, 0, 0.4);
+  }
+
+  :root.theme-light {
+    /* Light Theme (Lab/Paper) */
+    --bg-primary: #f8fafc;
+    --text-primary: #000000;
+    --border-color: #000000;
+    --egg-bg: #ffffff;
+    --arrow-color: #000000;
+    --overlay-color: rgba(255, 255, 255, 0.8);
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    @apply font-vt323 overflow-x-hidden min-h-screen flex flex-col items-center justify-center uppercase m-0 transition-colors duration-500;
+  }
+}
+
+@layer utilities {
+  .crt::before {
+    /* CRT is only for Dark Mode really, or reduced in Light? Let's keep it subtle */
+    content: " ";
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+    z-index: 2;
+    background-size: 100% 2px, 3px 100%;
+    pointer-events: none;
+    opacity: 0.5;
+  }
+
+  :root.theme-light .crt::before {
+    opacity: 0.1;
+    /* Very subtle scanlines in light mode */
+  }
+}
+
+/* Pigpen styling is now handled via SVG in the component */
+
+.dot::after {
+  content: '';
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background-color: currentColor;
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.pp-x.dot::after {
+  z-index: 10;
+  width: 8px;
+  height: 8px;
+  background: #000;
+  border: 2px solid currentColor;
+}
